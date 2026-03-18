@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import Background3D from './components/Background3D';
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
@@ -21,15 +22,11 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-50 font-sans selection:bg-blue-500/30 overflow-x-hidden">
-      {/* Background gradients */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-600/20 blur-[120px] rounded-full mix-blend-screen"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-600/20 blur-[120px] rounded-full mix-blend-screen"></div>
-      </div>
+    <div className="min-h-screen text-neutral-50 font-sans selection:bg-blue-500/30 overflow-x-hidden">
+      <Background3D />
 
-      <div className="relative z-10 flex flex-col min-h-screen">
-        <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'glass py-4' : 'bg-transparent py-6'}`}>
+      <div className="relative z-10 flex flex-col min-h-screen pointer-events-none">
+        <nav className={`fixed w-full z-50 transition-all duration-300 pointer-events-auto ${scrolled ? 'glass py-4' : 'bg-transparent py-6'}`}>
           <div className="max-w-7xl mx-auto px-6 sm:px-8 flex justify-between items-center">
             <span className="text-xl font-bold tracking-tighter mix-blend-difference cursor-pointer">
               {t('portfolio')}
@@ -57,7 +54,7 @@ function App() {
           </div>
         </nav>
 
-        <main className="flex-grow pt-32 pb-16 px-6 sm:px-8 max-w-7xl mx-auto flex flex-col items-center justify-center text-center">
+        <main className="flex-grow pt-32 pb-16 px-6 sm:px-8 max-w-7xl mx-auto flex flex-col items-center justify-center text-center pointer-events-auto">
           <div className="inline-flex space-x-2 items-center px-4 py-2 rounded-full glass text-xs font-semibold text-blue-300 mb-8 animate-[pulse_3s_ease-in-out_infinite]">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
@@ -87,7 +84,7 @@ function App() {
           </div>
         </main>
 
-        <section className="py-24 px-6 sm:px-8 max-w-7xl mx-auto w-full">
+        <section className="py-24 px-6 sm:px-8 max-w-7xl mx-auto w-full pointer-events-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { id: 'strategy', icon: "M13 10V3L4 14h7v7l9-11h-7z" },
@@ -110,7 +107,7 @@ function App() {
         </section>
 
         {/* Works Section */}
-        <section id="works" className="py-24 px-6 sm:px-8 max-w-7xl mx-auto w-full relative z-10">
+        <section id="works" className="py-24 px-6 sm:px-8 max-w-7xl mx-auto w-full relative z-10 pointer-events-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-neutral-100 to-neutral-400">
               {t('works.title')}
