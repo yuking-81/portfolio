@@ -158,9 +158,17 @@ function App() {
               <svg className="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
               <span>{t('works.video')}</span>
             </h3>
-            <div className="glass p-12 rounded-3xl text-center border overflow-hidden border-white/[0.05] relative cursor-pointer hover:bg-white/[0.03] transition-colors group">
-              <div className="absolute inset-0 bg-gradient-to-b from-purple-500/5 to-transparent transition-opacity group-hover:opacity-75"></div>
-              <p className="text-neutral-400 relative z-10 group-hover:text-neutral-200 transition-colors">{t('works.video_empty')}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="glass p-2 rounded-[24px] border border-white/[0.05] hover:border-white/[0.1] transition-colors">
+                <div className="relative w-full aspect-video rounded-[18px] overflow-hidden bg-neutral-900/50">
+                  <iframe className="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/nIj4kYHkIfo?si=XW1wSJX0830hLa8D" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+                </div>
+              </div>
+              <div className="glass p-2 rounded-[24px] border border-white/[0.05] hover:border-white/[0.1] transition-colors">
+                <div className="relative w-full aspect-video rounded-[18px] overflow-hidden bg-neutral-900/50">
+                  <iframe className="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/l9On7485P20?si=PppqShNIpukcE2ft" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+                </div>
+              </div>
             </div>
           </div>
         </section>
