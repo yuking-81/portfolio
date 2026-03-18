@@ -130,12 +130,19 @@ function App() {
                 { id: 'okuruma', url: 'https://www.xn--eckwbew2b7fvfoa.com/' },
               ].map((site) => (
                 <a key={site.id} href={site.url} target="_blank" rel="noopener noreferrer" className="block p-1 rounded-3xl bg-gradient-to-b from-white/[0.08] to-transparent hover:from-white/[0.2] transition-all group">
-                  <div className="glass p-8 rounded-[22px] h-full flex flex-col justify-between hover:bg-white/[0.03] transition-colors relative overflow-hidden">
+                  <div className="glass p-6 md:p-8 rounded-[22px] h-full flex flex-col hover:bg-white/[0.03] transition-colors relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-400/20 transition-colors"></div>
-                    <div className="relative z-10">
+                    
+                    <div className="relative z-10 w-full mb-6 rounded-xl overflow-hidden aspect-video border border-white/10 group-hover:border-white/20 transition-colors bg-white/5 flex items-center justify-center">
+                      <img src={`/images/${site.id}.png`} alt={t(`works.items.${site.id}.name`)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='block'; }} />
+                      <div className="hidden animate-pulse w-full h-full bg-white/5"></div>
+                    </div>
+
+                    <div className="relative z-10 flex-grow">
                       <h4 className="text-xl font-bold text-neutral-100 group-hover:text-blue-400 transition-colors mb-2">{t(`works.items.${site.id}.name`)}</h4>
                       <p className="text-sm text-neutral-400">{t(`works.items.${site.id}.desc`)}</p>
                     </div>
+
                     <div className="mt-8 flex items-center text-xs font-semibold text-blue-400/80 group-hover:text-blue-400 transition-colors relative z-10">
                       <span>Visit Site</span>
                       <svg className="w-4 h-4 ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>

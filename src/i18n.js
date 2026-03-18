@@ -33,8 +33,8 @@ const resources = {
         "web": "Websites",
         "video": "Video Production",
         "items": {
-          "itgunshi": { "name": "IT Gunshi", "desc": "Corporate Website" },
-          "xverse": { "name": "X-VERSE", "desc": "Corporate Website" },
+          "itgunshi": { "name": "IT Gunshi", "desc": "Service Website / Full Process" },
+          "xverse": { "name": "X-VERSE", "desc": "Service Website / Full Process" },
           "okuruma": { "name": "Okurumasama (Produce)", "desc": "Service Website" }
         },
         "video_empty": "Video production showcase coming soon."
@@ -71,8 +71,8 @@ const resources = {
         "web": "HP制作",
         "video": "動画制作",
         "items": {
-          "itgunshi": { "name": "IT軍師", "desc": "コーポレートサイト" },
-          "xverse": { "name": "X-VERSE", "desc": "コーポレートサイト" },
+          "itgunshi": { "name": "IT軍師", "desc": "サービスサイト / 全肯定" },
+          "xverse": { "name": "X-VERSE", "desc": "サービスサイト / 全肯定" },
           "okuruma": { "name": "お車価様", "desc": "プロデュース / サービスサイト" }
         },
         "video_empty": "動画実績は現在準備中です。"
