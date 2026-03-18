@@ -27,6 +27,17 @@ const resources = {
         "engineering_desc": "Developing robust, scalable systems using modern frameworks, cloud infrastructure, and zero-trust security.",
         "innovation": "Digital Innovation",
         "innovation_desc": "Leveraging cutting-edge technologies like GenAI and Edge Computing to create competitive advantages."
+      },
+      "works": {
+        "title": "Selected Works",
+        "web": "Websites",
+        "video": "Video Production",
+        "items": {
+          "itgunshi": { "name": "IT Gunshi", "desc": "Corporate Website" },
+          "xverse": { "name": "X-VERSE", "desc": "Corporate Website" },
+          "okuruma": { "name": "Okurumasama (Produce)", "desc": "Service Website" }
+        },
+        "video_empty": "Video production showcase coming soon."
       }
     }
   },
@@ -54,6 +65,17 @@ const resources = {
         "engineering_desc": "最新のフレームワークやクラウドインフラを利用し、堅牢でスケーラブルなシステムを構築します。",
         "innovation": "デジタルイノベーション",
         "innovation_desc": "生成AIなどの最先端テクノロジーを活用し、圧倒的な競争優位性を生み出します。"
+      },
+      "works": {
+        "title": "制作実績",
+        "web": "HP制作",
+        "video": "動画制作",
+        "items": {
+          "itgunshi": { "name": "IT軍師", "desc": "コーポレートサイト" },
+          "xverse": { "name": "X-VERSE", "desc": "コーポレートサイト" },
+          "okuruma": { "name": "お車価様", "desc": "プロデュース / サービスサイト" }
+        },
+        "video_empty": "動画実績は現在準備中です。"
       }
     }
   }

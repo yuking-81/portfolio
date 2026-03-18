@@ -36,10 +36,10 @@ function App() {
             </span>
             <div className="flex items-center space-x-6">
               <ul className="hidden md:flex space-x-8 text-sm font-medium text-neutral-400">
-                <li className="hover:text-white transition-colors cursor-pointer">{t('nav.about')}</li>
-                <li className="hover:text-white transition-colors cursor-pointer">{t('nav.experience')}</li>
-                <li className="hover:text-white transition-colors cursor-pointer">{t('nav.skills')}</li>
-                <li className="hover:text-white transition-colors cursor-pointer">{t('nav.contact')}</li>
+                <li className="hover:text-white transition-colors cursor-pointer"><a href="#about">{t('nav.about')}</a></li>
+                <li className="hover:text-white transition-colors cursor-pointer"><a href="#works">{t('nav.experience')}</a></li>
+                <li className="hover:text-white transition-colors cursor-pointer"><a href="#skills">{t('nav.skills')}</a></li>
+                <li className="hover:text-white transition-colors cursor-pointer"><a href="#contact">{t('nav.contact')}</a></li>
               </ul>
               
               <button 
@@ -78,12 +78,12 @@ function App() {
           </p>
 
           <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
-            <button className="px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-neutral-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)] cursor-pointer">
+            <a href="#works" className="px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-neutral-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)] cursor-pointer inline-block">
               {t('hero.btn_experience')}
-            </button>
-            <button className="px-8 py-4 rounded-full glass glass-hover text-white font-semibold transition-colors cursor-pointer">
+            </a>
+            <a href="#contact" className="px-8 py-4 rounded-full glass glass-hover text-white font-semibold transition-colors cursor-pointer inline-block">
               {t('hero.btn_contact')}
-            </button>
+            </a>
           </div>
         </main>
 
@@ -106,6 +106,55 @@ function App() {
                 </p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Works Section */}
+        <section id="works" className="py-24 px-6 sm:px-8 max-w-7xl mx-auto w-full relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-neutral-100 to-neutral-400">
+              {t('works.title')}
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
+          </div>
+
+          <div className="mb-16">
+            <h3 className="text-2xl font-bold mb-8 flex items-center justify-center space-x-3 text-neutral-200">
+              <svg className="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+              <span>{t('works.web')}</span>
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                { id: 'itgunshi', url: 'https://it-gunshi.com/' },
+                { id: 'xverse', url: 'https://x-verse.jp/' },
+                { id: 'okuruma', url: 'https://www.xn--eckwbew2b7fvfoa.com/' },
+              ].map((site) => (
+                <a key={site.id} href={site.url} target="_blank" rel="noopener noreferrer" className="block p-1 rounded-3xl bg-gradient-to-b from-white/[0.08] to-transparent hover:from-white/[0.2] transition-all group">
+                  <div className="glass p-8 rounded-[22px] h-full flex flex-col justify-between hover:bg-white/[0.03] transition-colors relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-400/20 transition-colors"></div>
+                    <div className="relative z-10">
+                      <h4 className="text-xl font-bold text-neutral-100 group-hover:text-blue-400 transition-colors mb-2">{t(`works.items.${site.id}.name`)}</h4>
+                      <p className="text-sm text-neutral-400">{t(`works.items.${site.id}.desc`)}</p>
+                    </div>
+                    <div className="mt-8 flex items-center text-xs font-semibold text-blue-400/80 group-hover:text-blue-400 transition-colors relative z-10">
+                      <span>Visit Site</span>
+                      <svg className="w-4 h-4 ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-bold mb-8 flex items-center justify-center space-x-3 text-neutral-200">
+              <svg className="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              <span>{t('works.video')}</span>
+            </h3>
+            <div className="glass p-12 rounded-3xl text-center border overflow-hidden border-white/[0.05] relative cursor-pointer hover:bg-white/[0.03] transition-colors group">
+              <div className="absolute inset-0 bg-gradient-to-b from-purple-500/5 to-transparent transition-opacity group-hover:opacity-75"></div>
+              <p className="text-neutral-400 relative z-10 group-hover:text-neutral-200 transition-colors">{t('works.video_empty')}</p>
+            </div>
           </div>
         </section>
       </div>
